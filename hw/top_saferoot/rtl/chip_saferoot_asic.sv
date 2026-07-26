@@ -290,6 +290,16 @@ module chip_saferoot_asic #(
   // ================================================================
   top_saferoot #(
     .SecRomCtrlDisableScrambling(1),  // Disable ROM scrambling for simulation
+    // SECURITY (finding F-1, docs/security/security-property-matrix.md): disable the volatile
+    // raw-unlock test backdoor. top_saferoot's default for this comes from
+    // top_pkg::SecVolatileRawUnlockEn, which SafeRoot inherits from top_darjeeling where it is 1.
+    // OpenTitan marks the feature test-chip-only: with it enabled a RAW part that presents the
+    // raw-unlock token reaches TEST_UNLOCKED0 -- DFT, NVM debug, hw debug and CPU all on -- with
+    // NO OTP write, so the unlock leaves no fused trace. Overridden here rather than in top_pkg
+    // so a topgen re-run cannot silently revert it.
+    // Proof that this closes the path: hw/top_saferoot/dv/sva SP_E1_VolatileRawUnlockReachable_C
+    // becomes `uncoverable` under VC Formal (fpv/run_fpv.sh sec_lc).
+    .SecLcCtrlVolatileRawUnlockEn(0),
 `ifdef VERILATOR
     .RvCoreIbexICache(0),             // Disable ICache for Verilator (avoids OTP key dependency)
     .RvCoreIbexICacheScramble(0),
