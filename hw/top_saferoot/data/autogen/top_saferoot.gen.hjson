@@ -34,19 +34,19 @@
       {
         name: main
         aon: no
-        freq: "50000000"
+        freq: "39000000"
         ref: false
       }
       {
         name: io
         aon: no
-        freq: "50000000"
+        freq: "39000000"
         ref: false
       }
       {
         name: aon
         aon: yes
-        freq: "200000"
+        freq: "32000"
         ref: true
       }
     ]
@@ -55,7 +55,7 @@
       {
         name: io_div2
         aon: no
-        freq: "25000000"
+        freq: "19500000"
         ref: false
         div: "2"
         src: io
@@ -63,7 +63,7 @@
       {
         name: io_div4
         aon: no
-        freq: "12500000"
+        freq: "9750000"
         ref: false
         div: "4"
         src: io

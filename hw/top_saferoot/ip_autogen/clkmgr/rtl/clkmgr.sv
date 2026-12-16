@@ -495,8 +495,8 @@
   end
 
   clkmgr_meas_chk #(
-    .Cnt(512),
-    .RefCnt(3)
+    .Cnt(1024),
+    .RefCnt(1)
   ) u_io_div4_meas (
     .clk_i,
     .rst_ni,
@@ -522,7 +522,7 @@
 
 
   clkmgr_meas_chk #(
-    .Cnt(512),
+    .Cnt(4096),
     .RefCnt(1)
   ) u_main_meas (
     .clk_i,

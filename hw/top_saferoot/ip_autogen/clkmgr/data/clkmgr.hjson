@@ -627,17 +627,17 @@
       storage_err_alert: "fatal_fault",
       fields: [
         {
-          bits: "8:0",
+          bits: "9:0",
           name: "HI",
           desc: "Max threshold for io_div4 measurement",
-          resval: "198"
+          resval: "315"
         },
 
         {
-          bits: "17:9",
+          bits: "19:10",
           name: "LO",
           desc: "Min threshold for io_div4 measurement",
-          resval: "178"
+          resval: "295"
         },
       ]
     },
@@ -681,17 +681,17 @@
       storage_err_alert: "fatal_fault",
       fields: [
         {
-          bits: "8:0",
+          bits: "11:0",
           name: "HI",
           desc: "Max threshold for main measurement",
-          resval: "260"
+          resval: "1229"
         },
 
         {
-          bits: "17:9",
+          bits: "23:12",
           name: "LO",
           desc: "Min threshold for main measurement",
-          resval: "240"
+          resval: "1209"
         },
       ]
     },
